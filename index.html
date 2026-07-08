@@ -21,11 +21,39 @@
     --green: #4a6741;
     --tile-blue: #0b2a5e;
     --tile-grout: #c0392b;
-    --shadow-soft: 0 10px 30px rgba(20,42,55,0.10);
-    --shadow-lift: 0 20px 45px rgba(20,42,55,0.18);
-    --r-xl: 28px;
-    --r-lg: 22px;
+
+    /* elevation scale */
+    --shadow-1: 0 4px 14px rgba(20,42,55,0.08);
+    --shadow-2: 0 10px 30px rgba(20,42,55,0.10);
+    --shadow-3: 0 20px 45px rgba(20,42,55,0.18);
+    --shadow-soft: var(--shadow-2);
+    --shadow-lift: var(--shadow-3);
+
+    /* radius scale */
+    --r-sm: 10px;
     --r-md: 16px;
+    --r-lg: 22px;
+    --r-xl: 28px;
+    --r-pill: 999px;
+
+    /* spacing scale (4/8pt rhythm) */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --space-8: 64px;
+    --space-9: 96px;
+
+    /* motion tokens */
+    --dur-fast: 150ms;
+    --dur-base: 250ms;
+    --dur-slow: 400ms;
+    --ease-out: cubic-bezier(.16,.84,.44,1);
+    --ease-in: cubic-bezier(.5,0,.85,.35);
+
     font-size: 16px;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
@@ -46,11 +74,38 @@
   .serif-accent{ font-family: 'Fraunces', Georgia, serif; font-style: italic; text-transform: none; letter-spacing: 0; }
   a{color:inherit;}
   img{max-width:100%; display:block;}
-  .wrap{max-width: 1120px; margin:0 auto; padding: 0 24px;}
+  .wrap{max-width: 1120px; margin:0 auto; padding: 0 var(--space-5);}
+
+  /* accessibility: visible focus + skip link */
+  a:focus-visible, button:focus-visible, [tabindex]:focus-visible{
+    outline: 3px solid var(--mustard);
+    outline-offset: 2px;
+    border-radius: var(--r-sm);
+  }
+  .skip-link{
+    position: absolute; left: 12px; top: -60px;
+    background: var(--cream); color: var(--enamel-blue);
+    padding: 12px 20px; border-radius: var(--r-sm);
+    font-family:'Inter',sans-serif; font-weight:700; text-decoration:none;
+    z-index: 100; transition: top var(--dur-base) var(--ease-out);
+    box-shadow: var(--shadow-2);
+  }
+  .skip-link:focus{ top: 12px; }
+
   [data-reveal]{ opacity:0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
   [data-reveal].is-visible{ opacity:1; transform:none; }
+  [data-reveal].is-visible [data-stagger]{
+    animation: stagger-in var(--dur-slow) var(--ease-out) both;
+    animation-delay: calc(var(--stagger-i, 0) * 60ms);
+  }
+  @keyframes stagger-in{
+    from{ opacity:0; transform: translateY(14px); }
+    to{ opacity:1; transform:none; }
+  }
   @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{ animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
     [data-reveal]{ opacity:1; transform:none; transition:none; }
+    html{ scroll-behavior:auto; }
   }
 
   /* sticky nav - modern glass header */
@@ -64,9 +119,9 @@
   }
   .topbar{
     display:flex; align-items:center; justify-content: space-between;
-    padding: 10px 24px;
+    padding: var(--space-3) var(--space-5);
     max-width: 1120px; margin: 0 auto;
-    gap: 16px; flex-wrap: wrap;
+    gap: var(--space-4); flex-wrap: wrap;
   }
   .brand{
     display:flex; align-items:center; gap:10px;
@@ -97,7 +152,7 @@
   }
   nav.mainnav a{
     text-decoration:none; padding: 6px 2px; border-bottom: 2px solid transparent;
-    transition: border-color .2s ease, color .2s ease;
+    transition: border-color var(--dur-base) ease, color var(--dur-base) ease;
     opacity: 0.88;
   }
   nav.mainnav a:hover, nav.mainnav a:focus-visible{ border-color: var(--mustard); color: var(--mustard); opacity:1;}
@@ -107,10 +162,12 @@
     align-items:center; justify-content:center;
     width: 44px; height: 44px;
     background: transparent; border: 1px solid rgba(246,236,217,0.35);
-    border-radius: 10px; color: var(--cream); cursor:pointer;
+    border-radius: var(--r-sm); color: var(--cream); cursor:pointer;
     flex-shrink:0;
+    transition: border-color var(--dur-base) ease, transform var(--dur-fast) ease;
   }
   .nav-toggle:hover, .nav-toggle:focus-visible{ border-color: var(--mustard); }
+  .nav-toggle:active{ transform: scale(0.94); }
   .nav-toggle svg{ width:22px; height:22px; }
 
   .phoneline{
@@ -130,16 +187,16 @@
   .hero{
     position: relative;
     border-radius: 0 0 var(--r-xl) var(--r-xl);
-    box-shadow: 0 18px 40px rgba(31,59,77,0.08);
+    box-shadow: var(--shadow-1);
     background:
       radial-gradient(circle at 12% -10%, rgba(192,57,43,0.10), transparent 45%),
       radial-gradient(circle at 100% 0%, rgba(31,59,77,0.08), transparent 50%),
       var(--cream);
-    padding: 56px 24px 60px;
+    padding: var(--space-8) var(--space-5) var(--space-8);
     overflow: hidden;
   }
   .hero-logo-wrap{
-    display:flex; justify-content:center; margin-bottom: 38px;
+    display:flex; justify-content:center; margin-bottom: var(--space-7);
   }
   .hero-logo-plate{
     background: #fff;
@@ -147,8 +204,8 @@
     border-radius: 50%;
     width: 340px; height: 340px;
     display:flex; align-items:center; justify-content:center;
-    box-shadow: 0 24px 60px rgba(31,59,77,0.22), inset 0 0 0 10px var(--cream);
-    animation: logo-in .9s cubic-bezier(.2,.8,.2,1) both;
+    box-shadow: var(--shadow-3), inset 0 0 0 10px var(--cream);
+    animation: logo-in .9s var(--ease-out) both;
   }
   .hero-logo{
     width: 78%; height: auto;
@@ -160,39 +217,44 @@
   }
   .hero-inner{
     max-width: 1080px; margin: 0 auto;
-    display:grid; grid-template-columns: 1.1fr 0.9fr; gap: 52px; align-items:center;
+    display:grid; grid-template-columns: 1.1fr 0.9fr; gap: var(--space-7); align-items:center;
   }
   .eyebrow{
     display:inline-flex; align-items:center; gap:8px;
     background: rgba(74,103,65,0.12); color: var(--green);
     font-family:'Inter', sans-serif; font-weight: 700;
-    font-size: 0.72rem; letter-spacing: 0.12em; padding: 7px 14px; border-radius: 999px;
-    margin-bottom: 20px; text-transform: uppercase;
+    font-size: 0.72rem; letter-spacing: 0.12em; padding: 7px 14px; border-radius: var(--r-pill);
+    margin-bottom: var(--space-5); text-transform: uppercase;
   }
   .eyebrow::before{ content:""; width:6px; height:6px; border-radius:50%; background: var(--green); }
   .hero h1{
     font-size: clamp(2.6rem, 5.4vw, 4rem);
     color: var(--enamel-blue);
     line-height: 0.96;
-    margin-bottom: 20px;
+    margin-bottom: var(--space-5);
   }
   .hero h1 span{ color: var(--paprika); }
   .hero p.lede{
     font-family: 'Fraunces', Georgia, serif;
-    font-size: 1.3rem; max-width: 46ch; margin-bottom: 30px; color: #3a362f;
-    line-height: 1.5;
+    font-size: 1.3rem; max-width: 46ch; margin-bottom: var(--space-6); color: #3a362f;
+    line-height: 1.55;
   }
-  .hero-ctas{ display:flex; gap: 14px; flex-wrap: wrap; }
+  .hero-ctas{ display:flex; gap: var(--space-4); flex-wrap: wrap; }
   .btn{
-    display:inline-block; font-family:'Inter', sans-serif; font-weight: 700;
+    display:inline-flex; align-items:center; justify-content:center;
+    font-family:'Inter', sans-serif; font-weight: 700;
     letter-spacing: 0.02em; text-decoration:none;
-    padding: 15px 30px; border-radius: 999px; font-size: 0.92rem;
-    transition: transform .18s ease, box-shadow .18s ease;
+    padding: 15px 30px; border-radius: var(--r-pill); font-size: 0.92rem;
+    min-height: 48px;
+    transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-base) ease;
     border: 2px solid transparent;
+    cursor: pointer;
+    touch-action: manipulation;
   }
   .btn:hover{ transform: translateY(-2px); }
-  .btn-primary{ background: var(--paprika); color: var(--cream); box-shadow: var(--shadow-soft);}
-  .btn-primary:hover{ box-shadow: var(--shadow-lift);}
+  .btn:active{ transform: translateY(0) scale(0.97); }
+  .btn-primary{ background: var(--paprika); color: var(--cream); box-shadow: var(--shadow-2);}
+  .btn-primary:hover{ box-shadow: var(--shadow-3);}
   .btn-outline{ background: transparent; color: var(--enamel-blue); border-color: rgba(31,59,77,0.3);}
   .btn-outline:hover{ background: var(--enamel-blue); color: var(--cream); border-color: var(--enamel-blue);}
 
@@ -201,8 +263,8 @@
     background: #233b31;
     color: #eef3ea;
     border-radius: var(--r-xl);
-    padding: 32px 30px;
-    box-shadow: var(--shadow-lift);
+    padding: var(--space-6) var(--space-5);
+    box-shadow: var(--shadow-3);
     transform: rotate(-1deg);
     position: relative;
     font-family: 'Fraunces', Georgia, serif;
@@ -219,39 +281,39 @@
     text-transform: uppercase; letter-spacing: 0.03em;
     color: var(--mustard);
     border-bottom: 2px dashed rgba(255,255,255,0.3);
-    padding-bottom: 12px; margin-bottom: 14px;
+    padding-bottom: var(--space-3); margin-bottom: var(--space-4);
     font-size: 1.15rem;
   }
   .chalk-date{ font-size: 0.72rem; color: #cfd8cc; font-family: 'Inter', sans-serif; letter-spacing: 0.04em;}
   .chalk-list{ list-style:none; }
   .chalk-list li{
-    display:flex; justify-content: space-between; gap: 10px;
+    display:flex; justify-content: space-between; gap: var(--space-3);
     padding: 7px 0; font-size: 1.04rem;
     border-bottom: 1px dotted rgba(255,255,255,0.15);
   }
   .chalk-list li b{ color: #fff; font-weight:600; }
   .chalk-list li span.price{ color: var(--mustard); white-space:nowrap; font-family:'Inter',sans-serif; font-weight:700; font-style:normal; font-size:0.92rem;}
   .chalk-note{
-    margin-top: 16px; font-size: 0.85rem; color: #cfd8cc;
+    margin-top: var(--space-4); font-size: 0.85rem; color: #cfd8cc;
     font-family: 'Inter', sans-serif; font-style: normal; line-height:1.5;
   }
 
   /* galéria - valódi fotók a helyről, mozaik elrendezésben */
-  .gallery{ padding-top: 56px; }
+  .gallery{ padding-top: var(--space-7); }
   .gallery-grid{
     display:grid;
     grid-template-columns: 1.3fr 0.75fr 0.75fr 0.9fr;
     grid-template-rows: auto auto;
-    gap: 14px;
+    gap: var(--space-4);
     max-width: 1160px; margin: 0 auto;
   }
   .gallery-item{
     position:relative; overflow:hidden; border-radius: var(--r-lg);
-    box-shadow: var(--shadow-soft);
+    box-shadow: var(--shadow-2);
   }
   .gallery-item img{
     width:100%; height:100%; object-fit:cover;
-    transition: transform .5s ease;
+    transition: transform var(--dur-slow) ease;
   }
   .gallery-item:hover img{ transform: scale(1.05); }
   .gallery-item .cap{
@@ -278,12 +340,12 @@
   }
 
   /* sections */
-  section{ padding: 76px 24px; }
-  .section-head{ text-align:center; max-width: 640px; margin: 0 auto 44px; }
+  section{ padding: var(--space-9) var(--space-5); }
+  .section-head{ text-align:center; max-width: 640px; margin: 0 auto var(--space-6); }
   .section-head h2{ font-size: clamp(1.9rem,3.6vw,2.6rem); color: var(--enamel-blue); }
-  .section-head p{ font-family:'Fraunces',Georgia,serif; font-style:italic; color:#5a564c; margin-top: 12px; font-size: 1.05rem;}
+  .section-head p{ font-family:'Fraunces',Georgia,serif; font-style:italic; color:#5a564c; margin-top: var(--space-3); font-size: 1.05rem;}
   .rule{
-    width: 48px; height:5px; background: var(--paprika); margin: 16px auto 0; border-radius: 999px;
+    width: 48px; height:5px; background: var(--paprika); margin: var(--space-4) auto 0; border-radius: var(--r-pill);
     position: relative;
   }
   .rule::before, .rule::after{
@@ -296,22 +358,22 @@
   /* why us */
   .why-grid{
     display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-    gap: 22px; max-width: 1080px; margin: 0 auto;
+    gap: var(--space-5); max-width: 1080px; margin: 0 auto;
   }
   .why-card{
     background: var(--cream);
     border: 1px solid rgba(31,59,77,0.10);
-    border-radius: var(--r-lg); padding: 30px 26px;
+    border-radius: var(--r-lg); padding: var(--space-6) var(--space-5);
     position:relative;
-    box-shadow: var(--shadow-soft);
-    transition: transform .25s ease, box-shadow .25s ease;
+    box-shadow: var(--shadow-2);
+    transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
   }
-  .why-card:hover{ transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+  .why-card:hover{ transform: translateY(-4px); box-shadow: var(--shadow-3); }
   .why-card .num{
     font-family:'Anton', sans-serif;
-    color: var(--paprika); font-size: 1.7rem; margin-bottom: 10px; display:block;
+    color: var(--paprika); font-size: 1.7rem; margin-bottom: var(--space-3); display:block;
   }
-  .why-card h3{ font-size: 1.08rem; color: var(--enamel-blue); margin-bottom: 8px; text-transform:none; letter-spacing:0; font-family:'Inter',sans-serif; font-weight:700;}
+  .why-card h3{ font-size: 1.08rem; color: var(--enamel-blue); margin-bottom: var(--space-2); text-transform:none; letter-spacing:0; font-family:'Inter',sans-serif; font-weight:700;}
   .why-card p{ font-size: 0.92rem; color: #55503f; }
 
   /* kert / csempe szekció - a valódi kék csempés belső és a kerthelyiség hangulata */
@@ -323,24 +385,25 @@
   }
   .tilewall .section-head h2{ color: var(--cream); }
   .tilewall .section-head p{ color: #cfe0ea; }
+  .tilewall .rule::before, .tilewall .rule::after{ background: var(--cream); }
   .review-grid{
     display:grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
-    gap: 20px; max-width: 1080px; margin: 0 auto;
+    gap: var(--space-5); max-width: 1080px; margin: 0 auto;
   }
   .review-card{
     background: rgba(246,236,217,0.96);
     color: var(--ink);
-    border-radius: var(--r-lg); padding: 26px;
+    border-radius: var(--r-lg); padding: var(--space-6);
     box-shadow: 0 14px 30px rgba(0,0,0,0.28);
-    transition: transform .25s ease;
+    transition: transform var(--dur-base) var(--ease-out);
   }
   .review-card:hover{ transform: translateY(-4px); }
-  .review-card .stars{ color: var(--mustard); letter-spacing: 2px; margin-bottom: 8px; font-size: 1rem;}
-  .review-card p{ font-family:'Fraunces',Georgia,serif; font-style:italic; font-size: 0.96rem; margin-bottom: 12px; color: #443f33; }
+  .review-card .stars{ color: var(--mustard); letter-spacing: 2px; margin-bottom: var(--space-2); font-size: 1rem;}
+  .review-card p{ font-family:'Fraunces',Georgia,serif; font-style:italic; font-size: 0.96rem; margin-bottom: var(--space-3); color: #443f33; }
   .review-card .who{ font-size: 0.78rem; color: var(--paprika); font-family:'Inter',sans-serif; font-weight:700; letter-spacing:0.03em; text-transform:uppercase; }
   .garden-note{
-    max-width: 640px; margin: 40px auto 0; text-align:center;
-    background: rgba(246,236,217,0.96); border-radius: var(--r-lg); padding: 24px 28px; color:#443f33;
+    max-width: 640px; margin: var(--space-7) auto 0; text-align:center;
+    background: rgba(246,236,217,0.96); border-radius: var(--r-lg); padding: var(--space-5) var(--space-6); color:#443f33;
     font-family:'Fraunces',Georgia,serif; font-size:1.02rem;
   }
   .garden-note b{ color: var(--paprika); font-family:'Inter',sans-serif; font-weight:700; font-style:normal; }
@@ -349,31 +412,31 @@
   .menu-section{ background: var(--cream-dark); }
   .menu-grid{
     display:grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
-    gap: 24px; max-width: 1080px; margin: 0 auto;
+    gap: var(--space-5); max-width: 1080px; margin: 0 auto;
   }
   .menu-cat{
     background: var(--cream); border: 1px solid rgba(31,59,77,0.10);
-    border-radius: var(--r-lg); padding: 26px 28px;
-    box-shadow: var(--shadow-soft);
-    transition: transform .25s ease, box-shadow .25s ease;
+    border-radius: var(--r-lg); padding: var(--space-6) var(--space-5);
+    box-shadow: var(--shadow-2);
+    transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
   }
-  .menu-cat:hover{ transform: translateY(-3px); box-shadow: var(--shadow-lift); }
+  .menu-cat:hover{ transform: translateY(-3px); box-shadow: var(--shadow-3); }
   .menu-cat h3{
-    color: var(--enamel-blue); font-size: 0.98rem; margin-bottom: 16px;
-    padding-bottom: 10px; border-bottom: 3px solid var(--paprika);
+    color: var(--enamel-blue); font-size: 0.98rem; margin-bottom: var(--space-4);
+    padding-bottom: var(--space-2); border-bottom: 3px solid var(--paprika);
     display:inline-block; font-family:'Anton',sans-serif;
   }
   .menu-cat ul{ list-style:none; }
   .menu-cat li{
     display:flex; justify-content: space-between; align-items:baseline;
-    gap: 10px; padding: 9px 0; border-bottom: 1px dotted rgba(34,32,27,0.15);
+    gap: var(--space-3); padding: 9px 0; border-bottom: 1px dotted rgba(34,32,27,0.15);
   }
   .menu-cat li:last-child{ border-bottom:none; }
   .menu-item-name{ font-family:'Fraunces',Georgia,serif; font-style: italic; color: var(--ink); font-size: 0.98rem; }
   .menu-item-name small{ display:block; font-family:'Inter',sans-serif; font-style: normal; font-size: 0.76rem; color:#75705f; margin-top:3px; }
   .menu-item-price{
     font-family:'Inter',sans-serif; font-weight:700; color: var(--paprika);
-    white-space:nowrap; font-size: 0.92rem;
+    white-space:nowrap; font-size: 0.92rem; font-variant-numeric: tabular-nums;
   }
 
   /* delivery band */
@@ -381,10 +444,10 @@
     background: var(--enamel-blue); color: var(--cream);
   }
   .delivery .wrap{
-    display:grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items:center;
+    display:grid; grid-template-columns: 1fr 1fr; gap: var(--space-7); align-items:center;
   }
   .delivery h2{ color: var(--cream); }
-  .delivery .section-head{ text-align:left; margin: 0 0 20px; max-width: none;}
+  .delivery .section-head{ text-align:left; margin: 0 0 var(--space-5); max-width: none;}
   .delivery ul{ list-style:none; }
   .delivery ul li{
     padding: 11px 0 11px 28px; position:relative; border-bottom: 1px solid rgba(246,236,217,0.15);
@@ -395,40 +458,41 @@
   }
   .delivery-card{
     background: rgba(246,236,217,0.07); border: 1px solid rgba(246,236,217,0.22);
-    border-radius: var(--r-lg); padding: 30px;
+    border-radius: var(--r-lg); padding: var(--space-6);
     backdrop-filter: blur(4px);
   }
   .delivery-card .price-tag{
     display:inline-block; background: var(--mustard); color: var(--ink);
     font-family:'Inter',sans-serif; font-weight:700;
-    padding: 7px 16px; border-radius: 999px; font-size: 0.82rem; margin-bottom: 16px;
+    padding: 7px 16px; border-radius: var(--r-pill); font-size: 0.82rem; margin-bottom: var(--space-4);
   }
-  .delivery-card p{ font-size: 0.94rem; color: #e6dfcd; margin-bottom: 10px;}
+  .delivery-card p{ font-size: 0.94rem; color: #e6dfcd; margin-bottom: var(--space-3);}
 
   /* info / contact */
   .info-grid{
     display:grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
-    gap: 22px; max-width: 1080px; margin: 0 auto;
+    gap: var(--space-5); max-width: 1080px; margin: 0 auto;
   }
   .info-card{
     background: var(--cream); border: 1px solid rgba(31,59,77,0.12);
-    border-radius: var(--r-lg); padding: 28px;
-    box-shadow: var(--shadow-soft);
-    transition: transform .25s ease, box-shadow .25s ease;
+    border-radius: var(--r-lg); padding: var(--space-6);
+    box-shadow: var(--shadow-2);
+    transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
   }
-  .info-card:hover{ transform: translateY(-3px); box-shadow: var(--shadow-lift); }
+  .info-card:hover{ transform: translateY(-3px); box-shadow: var(--shadow-3); }
   .info-card h3{
-    color: var(--paprika); font-size: 0.95rem; margin-bottom: 14px; font-family:'Anton',sans-serif;
+    color: var(--paprika); font-size: 0.95rem; margin-bottom: var(--space-4); font-family:'Anton',sans-serif;
   }
   .info-card p, .info-card a{ font-size: 0.95rem; text-decoration:none; }
   .info-card .big-phone{
     font-family:'Inter',sans-serif; font-weight:800;
     font-size: 1.25rem; color: var(--enamel-blue); display:block; margin: 4px 0;
+    min-height: 44px; display:flex; align-items:center;
   }
 
   footer{
     background: var(--enamel-blue-dark); color: rgba(246,236,217,0.7);
-    text-align:center; padding: 32px 24px; font-size: 0.82rem;
+    text-align:center; padding: var(--space-6) var(--space-5); font-size: 0.82rem;
     font-family: 'Inter', sans-serif;
   }
   footer a{ color: var(--mustard); text-decoration:none; }
@@ -441,13 +505,14 @@
       display:flex; flex-direction:column; gap:0;
       position:absolute; top:100%; left:0; right:0;
       background: var(--enamel-blue-dark);
-      padding: 8px 24px 16px;
+      padding: var(--space-2) var(--space-5) var(--space-4);
       max-height:0; overflow:hidden;
-      transition: max-height .3s ease;
+      transition: max-height var(--dur-base) ease;
     }
     nav.mainnav.is-open{ max-height:420px; }
     nav.mainnav a{ padding: 12px 2px; border-bottom: 1px solid rgba(246,236,217,0.12); }
     .hero-logo-plate{ width: 230px; height: 230px; border-width: 5px; }
+    section{ padding: var(--space-7) var(--space-4); }
   }
   @media (prefers-reduced-motion: reduce){
     html{ scroll-behavior:auto; }
@@ -456,6 +521,7 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Ugrás a tartalomhoz</a>
 
 <header class="top">
   <div class="topbar">
@@ -485,6 +551,7 @@
   </div>
 </header>
 
+<main id="main-content">
 <section class="hero">
   <div class="hero-logo-wrap" data-reveal>
     <div class="hero-logo-plate">
@@ -682,22 +749,22 @@
     <div class="rule"></div>
   </div>
   <div class="why-grid">
-    <div class="why-card">
+    <div class="why-card" data-stagger style="--stagger-i:0">
       <span class="num">①</span>
       <h3>Mindig friss alapanyagok</h3>
       <p>Napi beszerzés, szezonális összetevők — semmi fagyasztott meglepetés.</p>
     </div>
-    <div class="why-card">
+    <div class="why-card" data-stagger style="--stagger-i:1">
       <span class="num">②</span>
       <h3>Frissen sütve, valóban frissen</h3>
       <p>A rántott és sült ételek rendelésre készülnek, nem melegítve várnak Önre.</p>
     </div>
-    <div class="why-card">
+    <div class="why-card" data-stagger style="--stagger-i:2">
       <span class="num">③</span>
       <h3>Kedves kiszolgálás</h3>
       <p>Telefonon vagy személyesen, mindig szívesen segítünk a választásban.</p>
     </div>
-    <div class="why-card">
+    <div class="why-card" data-stagger style="--stagger-i:3">
       <span class="num">④</span>
       <h3>Házias ízek</h3>
       <p>Olyan ételek, amilyeneket otthon főznének — csak Önnek nem kell mosogatnia.</p>
@@ -709,19 +776,20 @@
   <div class="section-head">
     <h2>Amit a vendégek mondanak</h2>
     <p>Valódi visszajelzések a törzsvendégeinktől.</p>
+    <div class="rule"></div>
   </div>
   <div class="review-grid">
-    <div class="review-card">
+    <div class="review-card" data-stagger style="--stagger-i:0">
       <div class="stars">★★★★★</div>
       <p>Nagy adagok, nagyon jó áron és kedves kiszolgálással — csak ajánlani tudja.</p>
       <div class="who">Bogyai Piroska, helyi idegenvezető</div>
     </div>
-    <div class="review-card">
+    <div class="review-card" data-stagger style="--stagger-i:1">
       <div class="stars">★★★★★</div>
       <p>Kellemes hely gyors ebédre: friss, ízletes házias étel barátságos áron, árnyas kerthelyiséggel a nyári hónapokra.</p>
       <div class="who">Greg Szanto, helyi idegenvezető</div>
     </div>
-    <div class="review-card">
+    <div class="review-card" data-stagger style="--stagger-i:2">
       <div class="stars">★★★★☆</div>
       <p>Az ételek túlnyomó többsége remek minőségű, a személyzet pedig nagyon kedves és segítőkész.</p>
       <div class="who">Balázs</div>
@@ -763,19 +831,19 @@
     <div class="rule"></div>
   </div>
   <div class="info-grid">
-    <div class="info-card">
+    <div class="info-card" data-stagger style="--stagger-i:0">
       <h3>Rendelésfelvétel</h3>
       <a class="big-phone" href="tel:0614054791">06 1 405 4791</a>
       <a class="big-phone" href="tel:0614056126">06 1 405 6126</a>
       <p>Hétköznap 9:00-tól</p>
     </div>
-    <div class="info-card">
+    <div class="info-card" data-stagger style="--stagger-i:1">
       <h3>Nyitvatartás</h3>
       <p>Hétfő–péntek: 9:00–14:30</p>
       <p>Kiszállítás: 11:00–14:30</p>
       <p>A terasz szezonálisan (máj.–szept.) nyitva</p>
     </div>
-    <div class="info-card">
+    <div class="info-card" data-stagger style="--stagger-i:2">
       <h3>Hely</h3>
       <p>Budapest, XVI. kerület</p>
       <p>Személyes átvétel a falatozóban</p>
@@ -783,6 +851,8 @@
     </div>
   </div>
 </section>
+
+</main>
 
 <footer>
   <p>© Kukta Szaki Falatozó — Budapest, XVI. kerület</p>
