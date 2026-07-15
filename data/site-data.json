@@ -1,0 +1,123 @@
+{
+  "napiMenu": {
+    "date": "2026.07.03.",
+    "items": [
+      {"name": "Babgulyás", "price": "1350 Ft"},
+      {"name": "Hideg gyümölcsleves", "price": "1350 Ft"},
+      {"name": "Cheddar sajtkrémleves", "price": "1150 Ft"},
+      {"name": "Sárgaborsó főzelék, fasírt", "price": "1250 / 550 Ft"},
+      {"name": "Hortobágyi húsos palacsinta", "price": "2500 Ft"},
+      {"name": "Kertész csirkemell", "price": "2100 Ft"},
+      {"name": "Zsivány borda", "price": "2100 Ft"},
+      {"name": "Rántott csirkemell, fetával", "price": "2100 Ft"},
+      {"name": "Sertés pörkölt", "price": "2100 Ft"},
+      {"name": "Mákos tészta", "price": "1600 Ft"},
+      {"name": "Palacsinta / db", "price": "350–400 Ft"}
+    ],
+    "note": "A napi menü elfogyott, de csomagolva 2130 Ft-ért a készlet erejéig kapható. Köretek 600 Ft-tól."
+  },
+  "etlap": [
+    {
+      "category": "Készételek",
+      "items": [
+        {"name": "Sertéspörkölt", "note": "", "price": "2100 Ft"},
+        {"name": "Kenyér", "note": "szelet", "price": "130 Ft"}
+      ]
+    },
+    {
+      "category": "Levesek",
+      "items": [
+        {"name": "Babgulyás", "note": "", "price": "1350 Ft"},
+        {"name": "Napi leves", "note": "változó", "price": ""}
+      ]
+    },
+    {
+      "category": "Vegetáriánus ételek",
+      "items": [
+        {"name": "Rántott sajt", "note": "/db", "price": "700 Ft"},
+        {"name": "Rántott camembert sajt áfonyával", "note": "", "price": "2100 Ft"},
+        {"name": "Napi főzelék", "note": "naponta változik", "price": "1250 Ft"}
+      ]
+    },
+    {
+      "category": "Köretek",
+      "items": [
+        {"name": "Párolt rizs / rizi-bizi / kukoricás rizs", "note": "", "price": "600 Ft"},
+        {"name": "Tészta", "note": "", "price": "600 Ft"},
+        {"name": "Petrezselymes burgonya", "note": "", "price": "600 Ft"},
+        {"name": "Hasábburgonya", "note": "", "price": "600 Ft"}
+      ]
+    },
+    {
+      "category": "Sertésből készült ételek",
+      "items": [
+        {"name": "Rántott borda", "note": "2 szelet", "price": "1900 Ft"},
+        {"name": "Sajttal, sonkával töltött borda", "note": "", "price": "2000 Ft"},
+        {"name": "Sajttal töltött borda", "note": "", "price": "2000 Ft"},
+        {"name": "Göcsej szelet", "note": "sajttal, bacon szalonnával töltve", "price": "2000 Ft"},
+        {"name": "Cigánypecsenye", "note": "fokhagymás sült karaj, füstölt kakastaréj szalonnával", "price": "2000 Ft"},
+        {"name": "Feszty szelet", "note": "hagymakarikával, bacon szalonnával töltött rántott karaj", "price": "2000 Ft"},
+        {"name": "Falusi borda", "note": "füstölt kolbásszal, sajttal töltött borda rántva", "price": "2000 Ft"}
+      ]
+    },
+    {
+      "category": "Csirkemellből készült frissensültek",
+      "items": [
+        {"name": "Rántott csirkemell", "note": "2 szelet", "price": "1900 Ft"},
+        {"name": "Sajttal, sonkával töltött csirke", "note": "", "price": "2000 Ft"},
+        {"name": "Kemencés csirke", "note": "", "price": "2000 Ft"},
+        {"name": "Hárommagos csirke", "note": "hárommagos panírban sült csirkemell", "price": "2000 Ft"},
+        {"name": "Szezámmagos, mézes csirke", "note": "2 szelet", "price": "2000 Ft"},
+        {"name": "Pannonhalmi csirke", "note": "roston csirkemell, roquefort sajt, trapista sajt, sült bacon szalonna", "price": "2000 Ft"},
+        {"name": "Sajttal töltött csirke", "note": "", "price": "2000 Ft"},
+        {"name": "Dijoni csirke", "note": "camembert, bacon, dijoni mustárral töltött rántott csirkemell", "price": "2100 Ft"},
+        {"name": "Roquefortos csirke", "note": "roquefort sajttal töltött rántott csirkemell", "price": "2000 Ft"},
+        {"name": "Tamás kedvence", "note": "roquefort sajttal töltött csirkemell rántva, tejföllel sajttal", "price": "2100 Ft"}
+      ]
+    },
+    {
+      "category": "Saláták",
+      "items": [
+        {"name": "Cézár saláta", "note": "jégsaláta, paradicsom, hagyma, kukorica, grillezett csirkemell, sajt", "price": "1600 Ft"},
+        {"name": "Paradicsomsaláta", "note": "", "price": "800 Ft"},
+        {"name": "Uborkasaláta", "note": "", "price": "800 Ft"},
+        {"name": "Savanyúságok", "note": "csalamádé, uborka, alma paprika, káposzta saláta", "price": "700 Ft"},
+        {"name": "Szezámmagos csirke saláta", "note": "jégsaláta, paradicsom, szezámmagos csirke csíkok, sajt", "price": "1600 Ft"},
+        {"name": "Sokmagvas csirke saláta", "note": "friss jégsaláta, kígyóuborka, sokmagvas csirke, sajt", "price": "1600 Ft"}
+      ]
+    },
+    {
+      "category": "Öntetek",
+      "items": [
+        {"name": "Áfonya", "note": "", "price": "400 Ft"},
+        {"name": "Ezersziget", "note": "", "price": "400 Ft"},
+        {"name": "Tartármártás", "note": "", "price": "400 Ft"},
+        {"name": "Fokhagymás öntet", "note": "", "price": "400 Ft"},
+        {"name": "Tejföl", "note": "", "price": "400 Ft"}
+      ]
+    },
+    {
+      "category": "Édességek",
+      "items": [
+        {"name": "Palacsinta", "note": "darabja — kakaós, fahéjas, lekváros, túrós, áfonyás", "price": "350 Ft"}
+      ]
+    }
+  ],
+  "opening": {
+    "weekdays": "Hétfő–péntek: 9:00–14:30",
+    "delivery": "Kiszállítás: 11:00–14:30",
+    "terrace": "A terasz szezonálisan (máj.–szept.) nyitva"
+  },
+  "delivery": {
+    "minOrder": "Minimum rendelés: 2130 Ft",
+    "freeDrinkThreshold": "Minden 7000 Ft feletti rendeléshez ajándék üdítőt adunk.",
+    "paymentNote": "Üzletünkben személyes átvételkor OTP SZÉP kártyával is fizethet.",
+    "bigBillNote": "Nagy címletű fizetés esetén kérjük, szóljon rendeléskor."
+  },
+  "contact": {
+    "phone1": "06 1 405 4791",
+    "phone2": "06 1 405 6126",
+    "phoneNote": "Hétköznap 9:00-tól",
+    "address": "Budapest, XVI. kerület"
+  }
+}
